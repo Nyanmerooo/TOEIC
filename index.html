@@ -1,0 +1,1308 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TOEIC Grammar - Người mới bắt đầu</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue:#1565c0;--blue-light:#e3f0ff;
+    --green:#2e7d32;--green-light:#e8f5e9;
+    --orange:#e65100;--orange-light:#fff3e0;
+    --purple:#6a1b9a;--purple-light:#f3e5f5;
+    --red:#c62828;--red-light:#ffebee;
+    --teal:#00695c;--teal-light:#e0f2f1;
+    --gray:#37474f;--gray-light:#eceff1;
+    --bg:#f5f7fa;--card:#fff;--shadow:0 2px 8px rgba(0,0,0,.1)
+  }
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:#333;line-height:1.6;font-size:15px}
+  #sticky-top{position:sticky;top:0;z-index:100;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+  header{background:linear-gradient(135deg,#1565c0,#0d47a1);color:#fff;padding:16px 16px 12px}
+  header h1{font-size:1.15rem;font-weight:700;letter-spacing:.3px}
+  header p{font-size:.76rem;opacity:.85;margin-top:2px}
+  nav{display:flex;gap:6px;padding:8px 12px;background:#fff;border-bottom:2px solid #e0e0e0;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{height:3px}
+  nav::-webkit-scrollbar-thumb{background:#90caf9;border-radius:3px}
+  .tab-btn{flex:0 0 auto;padding:7px 14px;border:none;border-radius:20px;font-size:.78rem;font-weight:600;cursor:pointer;background:#f0f4ff;color:#555;transition:.2s;white-space:nowrap;scroll-snap-align:start}
+  .tab-btn.active{background:var(--blue);color:#fff;box-shadow:0 2px 6px rgba(21,101,192,.4)}
+  .tab-content{display:none;padding:14px 12px;animation:fadeIn .25s ease}
+  .tab-content.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .section{background:var(--card);border-radius:12px;margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden}
+  .section-header{padding:12px 14px;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+  .section-header .icon{font-size:1.1rem}
+  .section-header .arrow{margin-left:auto;transition:.25s;font-size:.8rem;opacity:.7}
+  .section-header.open .arrow{transform:rotate(180deg)}
+  .section-body{display:none;padding:0 14px 14px}
+  .section-body.open{display:block}
+  .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:.7rem;font-weight:700;letter-spacing:.3px;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:8px}
+  th{padding:7px 8px;text-align:left;font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.4px}
+  td{padding:7px 8px;border-bottom:1px solid #f0f0f0;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tr:hover td{background:#fafafa}
+  .ex{background:#f8fafc;border-left:3px solid;border-radius:0 6px 6px 0;padding:7px 10px;margin:6px 0;font-size:.82rem}
+  .ex .en{font-style:italic;color:#333}
+  .ex .vi{color:#666;font-size:.78rem;margin-top:2px}
+  .highlight{font-weight:700}
+  .rule-box{border-radius:8px;padding:10px 12px;margin:6px 0;font-size:.82rem}
+  .tip{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.8rem}
+  .tip::before{content:"💡 Mẹo: ";font-weight:700;color:#e65100}
+  .formula{background:#e8eaf6;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.82rem;font-family:monospace;border-left:3px solid #3f51b5}
+  h3{font-size:.88rem;font-weight:700;margin:10px 0 5px;color:#555}
+  ul{padding-left:18px;margin:4px 0}
+  li{margin-bottom:3px;font-size:.82rem}
+  .chip{display:inline-block;background:#e3f2fd;color:#0d47a1;border-radius:6px;padding:2px 7px;font-size:.75rem;font-weight:600;margin:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .grid2 .card{background:#f9fafb;border-radius:8px;padding:8px 10px;border:1px solid #e8eaf6}
+  .grid2 .card .label{font-size:.72rem;font-weight:700;text-transform:uppercase;color:#888;margin-bottom:3px}
+  .grid2 .card .val{font-size:.85rem;color:#333;font-weight:600}
+  .progress-bar{background:#e0e0e0;border-radius:10px;height:6px;margin:4px 0}
+  .progress-bar .fill{height:6px;border-radius:10px;background:var(--blue)}
+  .vocab-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+  .vocab-item:last-child{border-bottom:none}
+  .vocab-item .word{font-weight:700;color:var(--blue);min-width:100px;font-size:.85rem}
+  .vocab-item .detail{font-size:.8rem;flex:1}
+  .vocab-item .detail .pos{color:var(--green);font-size:.72rem;font-weight:700}
+  .vocab-item .detail .mean{color:#555}
+  .note-block{background:var(--blue-light);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.82rem}
+  .compare-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+  .compare-box .side{border-radius:8px;padding:9px 11px;font-size:.8rem}
+  .compare-box .wrong{background:#ffebee;border:1px solid #ef9a9a}
+  .compare-box .right{background:#e8f5e9;border:1px solid #a5d6a7}
+  .compare-box .label-wr{font-size:.72rem;font-weight:700;color:var(--red);margin-bottom:4px}
+  .compare-box .label-ok{font-size:.72rem;font-weight:700;color:var(--green);margin-bottom:4px}
+  #fab{position:fixed;bottom:20px;right:16px;background:#1565c0;color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 14px rgba(21,101,192,.5);z-index:200;display:none;align-items:center;justify-content:center;transition:opacity .2s}
+  /* Color themes */
+  .blue .section-header{background:var(--blue-light);color:var(--blue)}
+  .green .section-header{background:var(--green-light);color:var(--green)}
+  .orange .section-header{background:var(--orange-light);color:var(--orange)}
+  .purple .section-header{background:var(--purple-light);color:var(--purple)}
+  .red .section-header{background:var(--red-light);color:var(--red)}
+  .teal .section-header{background:var(--teal-light);color:var(--teal)}
+  .gray .section-header{background:var(--gray-light);color:var(--gray)}
+  .blue .badge{background:var(--blue);color:#fff}
+  .green .badge{background:var(--green);color:#fff}
+  .orange .badge{background:var(--orange);color:#fff}
+  .purple .badge{background:var(--purple);color:#fff}
+  .red .badge{background:var(--red);color:#fff}
+  .teal .badge{background:var(--teal);color:#fff}
+  .gray .badge{background:var(--gray);color:#fff}
+  .blue .ex{border-color:var(--blue);background:var(--blue-light)}
+  .green .ex{border-color:var(--green);background:var(--green-light)}
+  .orange .ex{border-color:var(--orange);background:var(--orange-light)}
+  .purple .ex{border-color:var(--purple);background:var(--purple-light)}
+  .red .ex{border-color:var(--red);background:var(--red-light)}
+  .teal .ex{border-color:var(--teal);background:var(--teal-light)}
+  .blue th{background:var(--blue);color:#fff}
+  .green th{background:var(--green);color:#fff}
+  .orange th{background:var(--orange);color:#fff}
+  .purple th{background:var(--purple);color:#fff}
+  .red th{background:var(--red);color:#fff}
+  .teal th{background:var(--teal);color:#fff}
+  @media(max-width:360px){.grid2,.compare-box{grid-template-columns:1fr}.vocab-item .word{min-width:80px}}
+  .intonation{display:flex;gap:8px;margin:8px 0}
+  .intonation .box{flex:1;border-radius:12px;padding:12px;text-align:center}
+  .intonation .box .arrow-icon{font-size:2.2rem;display:block;line-height:1.1}
+  .intonation .box .label{font-weight:800;font-size:.7rem;letter-spacing:.5px;text-transform:uppercase;display:block;margin-bottom:5px}
+  .intonation .rise{background:#e3f2fd;border:2px solid #90caf9;color:#1565c0}
+  .intonation .fall{background:#fce4ec;border:2px solid #f48fb1;color:#c62828}
+  .wh-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+  .wh-card{border-radius:10px;padding:9px 11px;border:2px solid}
+  .wh-card .wh-word{font-size:1.05rem;font-weight:800;margin-bottom:2px}
+  .wh-card .wh-ans{font-size:.75rem;color:#444}
+  .neg-list{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+  .neg-chip{background:#ffebee;color:#c62828;border:1.5px solid #ef9a9a;border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:700}
+  .trap-box{background:#fff8e1;border:1px dashed #ffc107;border-radius:8px;padding:10px 12px;margin:8px 0;font-size:.8rem;line-height:1.5}
+  .part-card{border-radius:10px;padding:10px 14px;margin:6px 0;border-left:4px solid}
+  .part-card ul{padding-left:16px;margin-top:5px}
+  .part-card li{font-size:.8rem;margin-bottom:3px}
+  .red .section-header{background:var(--red-light);color:var(--red)}
+  .red .badge{background:var(--red);color:#fff}
+  .gray .section-header{background:var(--gray-light);color:var(--gray)}
+  .gray .badge{background:var(--gray);color:#fff}
+</style>
+</head>
+<body>
+<div id="sticky-top">
+<header>
+  <h1>📚 TOEIC Grammar — Người mới bắt đầu</h1>
+  <p>Ngữ pháp · Loại từ · Từ vựng · Ví dụ thực tế</p>
+</header>
+<nav id="navBar">
+  <button class="tab-btn active" onclick="showTab('loaitu')">Loại từ</button>
+  <button class="tab-btn" onclick="showTab('ngu-phap')">Ngữ pháp</button>
+  <button class="tab-btn" onclick="showTab('thi')">Thì động từ</button>
+  <button class="tab-btn" onclick="showTab('bidong')">Bị động</button>
+  <button class="tab-btn" onclick="showTab('menh-de')">Mệnh đề</button>
+  <button class="tab-btn" onclick="showTab('tu-vung')">Từ vựng</button>
+  <button class="tab-btn" onclick="showTab('tong-hop')">📋 Tổng hợp</button>
+  <button class="tab-btn" onclick="showTab('nghe')">🎧 Kỹ năng Nghe</button>
+</nav>
+</div>
+
+<!-- TAB 1: LOẠI TỪ -->
+<div id="loaitu" class="tab-content active">
+
+  <div class="section blue">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">🔵</span> Danh từ (Noun)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <span class="badge">N</span>
+      <p style="font-size:.82rem;margin-bottom:8px">Danh từ là tên người, vật, nơi chốn, khái niệm. Thường đứng sau <b>a/an/the</b> hoặc sau tính từ.</p>
+      <h3>Hậu tố nhận biết danh từ</h3>
+      <div class="note-block">
+        <span class="chip">-tion</span><span class="chip">-sion</span><span class="chip">-ment</span>
+        <span class="chip">-ness</span><span class="chip">-ity</span><span class="chip">-er/-or</span>
+        <span class="chip">-ance/-ence</span><span class="chip">-ship</span><span class="chip">-ist</span>
+      </div>
+      <table>
+        <tr><th>Danh từ</th><th>Nghĩa</th><th>Ví dụ câu</th></tr>
+        <tr><td>production</td><td>sản xuất</td><td>The <b>production</b> increased.</td></tr>
+        <tr><td>management</td><td>quản lý</td><td>Good <b>management</b> is key.</td></tr>
+        <tr><td>employment</td><td>việc làm</td><td>Find <b>employment</b> quickly.</td></tr>
+        <tr><td>decision</td><td>quyết định</td><td>Make a wise <b>decision</b>.</td></tr>
+        <tr><td>agreement</td><td>hợp đồng</td><td>Sign the <b>agreement</b>.</td></tr>
+      </table>
+      <div class="ex blue">
+        <div class="en">The <span class="highlight">manager</span> signed the <span class="highlight">agreement</span> yesterday.</div>
+        <div class="vi">→ Người quản lý đã ký hợp đồng hôm qua.</div>
+      </div>
+      <div class="tip">Trong TOEIC, chỗ trống sau mạo từ (a/an/the) hoặc tính từ → chọn <b>danh từ</b>.</div>
+    </div>
+  </div>
+
+  <div class="section green">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🟢</span> Động từ (Verb)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <span class="badge">V</span>
+      <p style="font-size:.82rem;margin-bottom:8px">Động từ diễn tả hành động hoặc trạng thái. Phải chia theo chủ ngữ và thì.</p>
+      <h3>Hậu tố nhận biết động từ</h3>
+      <div class="note-block">
+        <span class="chip">-ize/-ise</span><span class="chip">-ify</span><span class="chip">-en</span>
+        <span class="chip">-ate</span>
+      </div>
+      <table>
+        <tr><th>Động từ</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td>organize</td><td>tổ chức</td><td><b>Organize</b> the event.</td></tr>
+        <tr><td>notify</td><td>thông báo</td><td><b>Notify</b> the staff.</td></tr>
+        <tr><td>implement</td><td>thực hiện</td><td><b>Implement</b> the plan.</td></tr>
+        <tr><td>provide</td><td>cung cấp</td><td><b>Provide</b> support.</td></tr>
+        <tr><td>submit</td><td>nộp</td><td><b>Submit</b> the report.</td></tr>
+      </table>
+      <h3>Chia động từ theo chủ ngữ (Hiện tại đơn)</h3>
+      <div class="grid2">
+        <div class="card"><div class="label">He / She / It</div><div class="val">work<b>s</b>, go<b>es</b>, has</div></div>
+        <div class="card"><div class="label">I / We / You / They</div><div class="val">work, go, have</div></div>
+      </div>
+      <div class="ex green">
+        <div class="en">She <span class="highlight">submits</span> the report every Friday.</div>
+        <div class="vi">→ Cô ấy nộp báo cáo vào mỗi thứ Sáu.</div>
+      </div>
+      <div class="tip">Chủ ngữ = He/She/It → thêm <b>-s/-es</b> vào động từ ở hiện tại đơn.</div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🟠</span> Tính từ (Adjective)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <span class="badge">Adj</span>
+      <p style="font-size:.82rem;margin-bottom:8px">Tính từ mô tả danh từ. Đứng <b>trước danh từ</b> hoặc sau động từ liên kết (be, seem, look, feel...).</p>
+      <h3>Hậu tố nhận biết tính từ</h3>
+      <div class="note-block">
+        <span class="chip">-ful</span><span class="chip">-less</span><span class="chip">-ous</span>
+        <span class="chip">-al</span><span class="chip">-ive</span><span class="chip">-able/-ible</span>
+        <span class="chip">-ic</span><span class="chip">-ent/-ant</span>
+      </div>
+      <table>
+        <tr><th>Tính từ</th><th>Nghĩa</th><th>Vị trí</th></tr>
+        <tr><td>successful</td><td>thành công</td><td>a <b>successful</b> project</td></tr>
+        <tr><td>available</td><td>có sẵn</td><td>The product is <b>available</b>.</td></tr>
+        <tr><td>efficient</td><td>hiệu quả</td><td>an <b>efficient</b> system</td></tr>
+        <tr><td>reliable</td><td>đáng tin cậy</td><td>a <b>reliable</b> partner</td></tr>
+        <tr><td>annual</td><td>hàng năm</td><td>the <b>annual</b> report</td></tr>
+      </table>
+      <div class="ex orange">
+        <div class="en">We need an <span class="highlight">efficient</span> and <span class="highlight">reliable</span> system.</div>
+        <div class="vi">→ Chúng ta cần một hệ thống hiệu quả và đáng tin cậy.</div>
+      </div>
+      <div class="tip">Sau <b>be/seem/look/feel/become</b> → chọn <b>tính từ</b>, không phải trạng từ.</div>
+    </div>
+  </div>
+
+  <div class="section purple">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🟣</span> Trạng từ (Adverb)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <span class="badge">Adv</span>
+      <p style="font-size:.82rem;margin-bottom:8px">Trạng từ bổ nghĩa cho <b>động từ, tính từ, hoặc trạng từ khác</b>. Thường thêm <b>-ly</b> vào tính từ.</p>
+      <table>
+        <tr><th>Tính từ</th><th>Trạng từ</th><th>Nghĩa</th></tr>
+        <tr><td>quick</td><td>quick<b>ly</b></td><td>nhanh chóng</td></tr>
+        <tr><td>careful</td><td>careful<b>ly</b></td><td>cẩn thận</td></tr>
+        <tr><td>efficient</td><td>efficient<b>ly</b></td><td>hiệu quả</td></tr>
+        <tr><td>immediate</td><td>immediate<b>ly</b></td><td>ngay lập tức</td></tr>
+        <tr><td>significant</td><td>significant<b>ly</b></td><td>đáng kể</td></tr>
+      </table>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">❌ Sai</div>She works <b>efficient</b>.</div>
+        <div class="side right"><div class="label-ok">✅ Đúng</div>She works <b>efficiently</b>.</div>
+      </div>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">❌ Sai</div>He is <b>carefully</b>.</div>
+        <div class="side right"><div class="label-ok">✅ Đúng</div>He is <b>careful</b>.</div>
+      </div>
+      <div class="tip">Sau động từ hành động → trạng từ <b>-ly</b>. Sau be/seem/look → tính từ (không có -ly).</div>
+    </div>
+  </div>
+
+  <div class="section teal">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔹</span> Giới từ (Preposition) & Liên từ (Conjunction)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <span class="badge">Prep</span>
+      <h3>Giới từ thường gặp trong TOEIC</h3>
+      <table>
+        <tr><th>Giới từ</th><th>Dùng khi</th><th>Ví dụ</th></tr>
+        <tr><td><b>in</b></td><td>tháng, năm, thành phố</td><td>in January / in 2024 / in Hanoi</td></tr>
+        <tr><td><b>on</b></td><td>ngày, thứ, bề mặt</td><td>on Monday / on the table</td></tr>
+        <tr><td><b>at</b></td><td>giờ cụ thể, địa điểm cụ thể</td><td>at 9 a.m. / at the office</td></tr>
+        <tr><td><b>by</b></td><td>hạn chót, phương tiện</td><td>by Friday / by email</td></tr>
+        <tr><td><b>for</b></td><td>mục đích, khoảng thời gian</td><td>for 3 years / for business</td></tr>
+        <tr><td><b>during</b></td><td>trong suốt khoảng thời gian</td><td>during the meeting</td></tr>
+        <tr><td><b>despite</b></td><td>mặc dù (+ danh từ)</td><td>despite the delay</td></tr>
+      </table>
+      <span class="badge" style="margin-top:10px">Conj</span>
+      <h3>Liên từ thường gặp</h3>
+      <table>
+        <tr><th>Liên từ</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td><b>although / even though</b></td><td>mặc dù (+ mệnh đề)</td><td>Although it rained, we continued.</td></tr>
+        <tr><td><b>because</b></td><td>bởi vì</td><td>We canceled because of rain.</td></tr>
+        <tr><td><b>however</b></td><td>tuy nhiên (trạng từ)</td><td>However, we succeeded.</td></tr>
+        <tr><td><b>therefore</b></td><td>do đó</td><td>Therefore, we need to act.</td></tr>
+        <tr><td><b>unless</b></td><td>trừ khi</td><td>Unless you call, I won't know.</td></tr>
+      </table>
+      <div class="tip"><b>despite / in spite of</b> + danh từ. <b>Although / even though</b> + mệnh đề có chủ-vị.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 2: NGỮ PHÁP -->
+<div id="ngu-phap" class="tab-content">
+
+  <div class="section blue">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">📌</span> Mạo từ (Articles): a / an / the
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <table>
+        <tr><th>Mạo từ</th><th>Dùng khi</th><th>Ví dụ</th></tr>
+        <tr><td><b>a</b></td><td>danh từ số ít, bắt đầu phụ âm</td><td>a book, a plan, a company</td></tr>
+        <tr><td><b>an</b></td><td>danh từ số ít, bắt đầu nguyên âm (a,e,i,o,u)</td><td>an email, an office, an hour</td></tr>
+        <tr><td><b>the</b></td><td>đã đề cập, duy nhất, cụ thể</td><td>the CEO, the report above</td></tr>
+        <tr><td><b>(không)</b></td><td>số nhiều chung chung, uncountable</td><td>— Information is important.</td></tr>
+      </table>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">❌</div>She is a efficient worker.</div>
+        <div class="side right"><div class="label-ok">✅</div>She is <b>an</b> efficient worker.</div>
+      </div>
+      <div class="tip">"<b>an hour</b>" — mặc dù bắt đầu bằng 'h' nhưng phát âm là nguyên âm /aʊ/.</div>
+    </div>
+  </div>
+
+  <div class="section green">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">📌</span> So sánh (Comparatives & Superlatives)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="formula">So sánh hơn: adj + -er + than / more + adj + than</div>
+      <div class="formula">So sánh nhất: the + adj + -est / the most + adj</div>
+      <table>
+        <tr><th>Tính từ</th><th>So sánh hơn</th><th>So sánh nhất</th></tr>
+        <tr><td>fast</td><td>fast<b>er</b> than</td><td>the fast<b>est</b></td></tr>
+        <tr><td>cheap</td><td>cheap<b>er</b> than</td><td>the cheap<b>est</b></td></tr>
+        <tr><td>expensive</td><td><b>more</b> expensive than</td><td>the <b>most</b> expensive</td></tr>
+        <tr><td>good</td><td><b>better</b> than</td><td>the <b>best</b></td></tr>
+        <tr><td>bad</td><td><b>worse</b> than</td><td>the <b>worst</b></td></tr>
+      </table>
+      <div class="ex green">
+        <div class="en">This product is <span class="highlight">more expensive than</span> the other one.</div>
+        <div class="vi">→ Sản phẩm này đắt hơn cái kia.</div>
+      </div>
+      <div class="ex green">
+        <div class="en">She is <span class="highlight">the best</span> candidate for the job.</div>
+        <div class="vi">→ Cô ấy là ứng viên tốt nhất cho công việc này.</div>
+      </div>
+      <div class="tip">Tính từ 1 âm tiết → thêm <b>-er/-est</b>. Từ 2 âm tiết trở lên → dùng <b>more/most</b>.</div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">📌</span> Động từ khuyết thiếu (Modal Verbs)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;margin-bottom:8px">Sau modal verb → <b>V nguyên mẫu</b> (không chia, không thêm -s, không -ing).</p>
+      <table>
+        <tr><th>Modal</th><th>Ý nghĩa</th><th>Ví dụ</th></tr>
+        <tr><td><b>can</b></td><td>có thể (khả năng)</td><td>She <b>can</b> speak French.</td></tr>
+        <tr><td><b>could</b></td><td>có thể (đề nghị lịch sự)</td><td><b>Could</b> you help me?</td></tr>
+        <tr><td><b>must</b></td><td>phải (bắt buộc)</td><td>You <b>must</b> submit today.</td></tr>
+        <tr><td><b>should</b></td><td>nên</td><td>You <b>should</b> call them.</td></tr>
+        <tr><td><b>will</b></td><td>sẽ (tương lai)</td><td>We <b>will</b> attend the meeting.</td></tr>
+        <tr><td><b>would</b></td><td>sẽ (lịch sự/giả định)</td><td>I <b>would</b> like a refund.</td></tr>
+        <tr><td><b>may / might</b></td><td>có thể (không chắc)</td><td>He <b>may</b> be late.</td></tr>
+      </table>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">❌</div>She must <b>submits</b> the form.</div>
+        <div class="side right"><div class="label-ok">✅</div>She must <b>submit</b> the form.</div>
+      </div>
+      <div class="tip">Modal + động từ nguyên mẫu: <b>không</b> thêm -s, -ed, -ing.</div>
+    </div>
+  </div>
+
+  <div class="section purple">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">📌</span> Danh từ đếm được & không đếm được
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="grid2">
+        <div class="card"><div class="label">Đếm được (Countable)</div><div class="val">book → books<br>report → reports<br>employee → employees</div></div>
+        <div class="card"><div class="label">Không đếm được (Uncountable)</div><div class="val">information<br>advice<br>equipment<br>furniture<br>money</div></div>
+      </div>
+      <table>
+        <tr><th>Lượng từ</th><th>Đếm được</th><th>Không đếm được</th></tr>
+        <tr><td>many / few</td><td>✅</td><td>❌</td></tr>
+        <tr><td>much / little</td><td>❌</td><td>✅</td></tr>
+        <tr><td>some / any / a lot of</td><td>✅</td><td>✅</td></tr>
+        <tr><td>each / every</td><td>✅ (số ít)</td><td>❌</td></tr>
+      </table>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">❌</div>We need <b>many</b> information.</div>
+        <div class="side right"><div class="label-ok">✅</div>We need <b>much</b> information.</div>
+      </div>
+      <div class="tip"><b>information, advice, equipment, furniture, news</b> là danh từ không đếm được, không có dạng số nhiều.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 3: THÌ ĐỘNG TỪ -->
+<div id="thi" class="tab-content">
+
+  <div class="section green">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">🟢</span> Hiện tại đơn (Simple Present)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <div class="formula">S + V(s/es) + O</div>
+      <p style="font-size:.82rem;margin:6px 0">Dùng cho: sự thật, thói quen, lịch trình cố định.</p>
+      <div class="ex green">
+        <div class="en">The store <span class="highlight">opens</span> at 9 a.m. every day.</div>
+        <div class="vi">→ Cửa hàng mở cửa lúc 9h sáng mỗi ngày.</div>
+      </div>
+      <div class="ex green">
+        <div class="en">She <span class="highlight">sends</span> weekly reports to the manager.</div>
+        <div class="vi">→ Cô ấy gửi báo cáo hàng tuần cho quản lý.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🟠</span> Hiện tại tiếp diễn (Present Continuous)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="formula">S + is/am/are + V-ing + O</div>
+      <p style="font-size:.82rem;margin:6px 0">Dùng cho: đang xảy ra ngay lúc nói.</p>
+      <div class="ex orange">
+        <div class="en">The team <span class="highlight">is working</span> on the new project now.</div>
+        <div class="vi">→ Nhóm đang làm việc trong dự án mới ngay lúc này.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section purple">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🟣</span> Hiện tại hoàn thành (Present Perfect)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="formula">S + have/has + V(past participle)</div>
+      <p style="font-size:.82rem;margin:6px 0">Dùng cho: hành động đã xảy ra và liên quan đến hiện tại.</p>
+      <table>
+        <tr><th>Keyword</th><th>Vị trí</th></tr>
+        <tr><td>already</td><td>giữa câu</td></tr>
+        <tr><td>yet</td><td>cuối câu (phủ định/nghi vấn)</td></tr>
+        <tr><td>just</td><td>giữa câu</td></tr>
+        <tr><td>since + mốc thời gian</td><td>—</td></tr>
+        <tr><td>for + khoảng thời gian</td><td>—</td></tr>
+        <tr><td>recently / lately</td><td>—</td></tr>
+      </table>
+      <div class="ex purple">
+        <div class="en">She <span class="highlight">has already submitted</span> the report.</div>
+        <div class="vi">→ Cô ấy đã nộp báo cáo rồi.</div>
+      </div>
+      <div class="ex purple">
+        <div class="en">We <span class="highlight">have worked</span> here <span class="highlight">for</span> 5 years.</div>
+        <div class="vi">→ Chúng tôi đã làm việc ở đây được 5 năm.</div>
+      </div>
+      <div class="tip">since + thời điểm (2020, Monday...) / for + khoảng thời gian (5 years, 3 months...)</div>
+    </div>
+  </div>
+
+  <div class="section teal">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔹</span> Quá khứ đơn (Simple Past)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="formula">S + V(ed / irregular) + O</div>
+      <div class="ex teal">
+        <div class="en">The company <span class="highlight">launched</span> a new product last month.</div>
+        <div class="vi">→ Công ty đã ra mắt sản phẩm mới vào tháng trước.</div>
+      </div>
+      <h3>Một số động từ bất quy tắc hay gặp</h3>
+      <table>
+        <tr><th>V1</th><th>V2 (quá khứ)</th><th>V3 (quá khứ phân từ)</th></tr>
+        <tr><td>send</td><td>sent</td><td>sent</td></tr>
+        <tr><td>buy</td><td>bought</td><td>bought</td></tr>
+        <tr><td>take</td><td>took</td><td>taken</td></tr>
+        <tr><td>write</td><td>wrote</td><td>written</td></tr>
+        <tr><td>make</td><td>made</td><td>made</td></tr>
+        <tr><td>give</td><td>gave</td><td>given</td></tr>
+        <tr><td>hold</td><td>held</td><td>held</td></tr>
+        <tr><td>find</td><td>found</td><td>found</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section blue">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔵</span> Tương lai đơn (Simple Future — will)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="formula">S + will + V (nguyên mẫu)</div>
+      <p style="font-size:.82rem;margin:6px 0">Dùng cho: quyết định tức thì, dự đoán, lời hứa, đề nghị.</p>
+      <div class="ex blue">
+        <div class="en">I <span class="highlight">will send</span> you the report by 5 p.m.</div>
+        <div class="vi">→ Tôi sẽ gửi báo cáo cho bạn trước 5 giờ chiều.</div>
+      </div>
+      <div class="ex blue">
+        <div class="en">The meeting <span class="highlight">will be held</span> next Monday.</div>
+        <div class="vi">→ Cuộc họp sẽ được tổ chức vào thứ Hai tuần tới.</div>
+      </div>
+      <div class="tip">Mệnh đề thời gian (when/before/after/until + HT đơn) → mệnh đề chính dùng <b>will</b>. VD: I'll call you when she <b>arrives</b> (KHÔNG dùng will arrive).</div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🟠</span> Tương lai gần (be going to)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="formula">S + is/am/are + going to + V (nguyên mẫu)</div>
+      <p style="font-size:.82rem;margin:6px 0">Dùng cho: kế hoạch đã định sẵn từ trước, dự đoán có căn cứ rõ ràng.</p>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">will — quyết định ngay lúc nói</div>A: "We need someone to present." B: "I <b>will do</b> it."</div>
+        <div class="side right"><div class="label-ok">be going to — đã có kế hoạch</div>"I <b>am going to</b> present the project tomorrow." (đã chuẩn bị rồi)</div>
+      </div>
+      <div class="ex orange">
+        <div class="en">The company <span class="highlight">is going to launch</span> a new product next quarter.</div>
+        <div class="vi">→ Công ty dự định ra mắt sản phẩm mới vào quý tới.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section gray">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔀</span> Câu 2 mệnh đề — Kết hợp thì đúng cách
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;margin-bottom:8px">Khi câu có 2 hành động, phải chọn thì phù hợp để thể hiện <b>trình tự thời gian</b> chính xác.</p>
+      <table>
+        <tr><th>Tình huống</th><th>Mệnh đề 1</th><th>Mệnh đề 2</th></tr>
+        <tr>
+          <td>2 hành động trong QK — xảy ra <b>lần lượt</b></td>
+          <td>Hành động <b>xảy ra TRƯỚC</b><br><span style="color:#1565c0;font-family:monospace">had + V3</span> (QK hoàn thành)</td>
+          <td>Hành động <b>xảy ra SAU</b><br><span style="color:#1565c0;font-family:monospace">V2/ed</span> (QK đơn)</td>
+        </tr>
+        <tr>
+          <td>2 hành động trong QK — xảy ra <b>đồng thời</b></td>
+          <td><span style="color:#1565c0;font-family:monospace">was/were + V-ing</span> (QK tiếp diễn)</td>
+          <td><span style="color:#1565c0;font-family:monospace">V2/ed</span> cắt ngang (QK đơn)</td>
+        </tr>
+        <tr>
+          <td>Câu thời gian → tương lai</td>
+          <td>when/before/after/until + <span style="color:#1565c0;font-family:monospace">V (HT đơn)</span></td>
+          <td><span style="color:#1565c0;font-family:monospace">will + V</span></td>
+        </tr>
+        <tr>
+          <td>Điều kiện → tương lai</td>
+          <td>if + <span style="color:#1565c0;font-family:monospace">V (HT đơn)</span></td>
+          <td><span style="color:#1565c0;font-family:monospace">will + V</span></td>
+        </tr>
+      </table>
+      <div class="ex" style="border-color:#37474f;background:#eceff1">
+        <div class="en">She <span class="highlight">had already left</span> when he <span class="highlight">arrived</span>.</div>
+        <div class="vi">→ Cô ấy <b>đã đi rồi</b> (trước) khi anh ấy <b>đến</b> (sau). → QK hoàn thành + QK đơn</div>
+      </div>
+      <div class="ex" style="border-color:#37474f;background:#eceff1">
+        <div class="en">She <span class="highlight">was presenting</span> when the power <span class="highlight">went</span> out.</div>
+        <div class="vi">→ Cô ấy <b>đang thuyết trình</b> thì điện <b>tắt</b>. → QK tiếp diễn + QK đơn cắt ngang</div>
+      </div>
+      <div class="ex" style="border-color:#37474f;background:#eceff1">
+        <div class="en">I <span class="highlight">will call</span> you as soon as she <span class="highlight">arrives</span>.</div>
+        <div class="vi">→ Tôi <b>sẽ gọi</b> ngay khi cô ấy <b>đến</b>. → will + HT đơn (KHÔNG dùng will arrives)</div>
+      </div>
+      <div class="tip">Sau <b>when / before / after / until / as soon as</b> → <b>KHÔNG dùng will</b> dù câu nói về tương lai. Dùng hiện tại đơn thay thế.</div>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- TAB 4: BỊ ĐỘNG -->
+<div id="bidong" class="tab-content">
+
+  <div class="section blue">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">🔄</span> Câu bị động (Passive Voice)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <p style="font-size:.82rem;margin-bottom:8px">Dùng khi: không biết/không cần nêu chủ thể, hoặc muốn nhấn mạnh đối tượng bị tác động.</p>
+      <div class="formula">S + be (chia theo thì) + V(past participle) + (by + agent)</div>
+      <table>
+        <tr><th>Thì</th><th>Công thức bị động</th><th>Ví dụ</th></tr>
+        <tr><td>Hiện tại đơn</td><td>is/am/are + V3</td><td>The report <b>is reviewed</b> daily.</td></tr>
+        <tr><td>Quá khứ đơn</td><td>was/were + V3</td><td>The order <b>was placed</b> yesterday.</td></tr>
+        <tr><td>Hiện tại HT</td><td>has/have been + V3</td><td>The form <b>has been submitted</b>.</td></tr>
+        <tr><td>Tương lai</td><td>will be + V3</td><td>The meeting <b>will be held</b> tomorrow.</td></tr>
+        <tr><td>Hiện tại TT</td><td>is/are being + V3</td><td>The product <b>is being tested</b>.</td></tr>
+      </table>
+      <div class="ex blue">
+        <div class="en">The contract <span class="highlight">was signed</span> by the director last week.</div>
+        <div class="vi">→ Hợp đồng đã được giám đốc ký tuần trước.</div>
+      </div>
+      <div class="ex blue">
+        <div class="en">Applicants <span class="highlight">will be notified</span> by email.</div>
+        <div class="vi">→ Ứng viên sẽ được thông báo qua email.</div>
+      </div>
+      <div class="tip">TOEIC hay hỏi bị động với: <b>be held, be scheduled, be required, be provided, be located</b>.</div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔄</span> Câu bị động đặc biệt
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <h3>Bị động sau modal verb</h3>
+      <div class="formula">Modal + be + V3</div>
+      <div class="ex orange">
+        <div class="en">The deadline <span class="highlight">must be extended</span>.</div>
+        <div class="vi">→ Thời hạn phải được gia hạn.</div>
+      </div>
+      <div class="ex orange">
+        <div class="en">All receipts <span class="highlight">should be kept</span> for records.</div>
+        <div class="vi">→ Tất cả biên lai nên được giữ lại để lưu hồ sơ.</div>
+      </div>
+      <h3>Các cụm bị động thông dụng trong TOEIC</h3>
+      <table>
+        <tr><th>Cụm từ</th><th>Nghĩa</th></tr>
+        <tr><td>be located in/at</td><td>nằm ở / tọa lạc tại</td></tr>
+        <tr><td>be scheduled for</td><td>được lên lịch vào</td></tr>
+        <tr><td>be required to do</td><td>được yêu cầu làm gì</td></tr>
+        <tr><td>be pleased/delighted to</td><td>vui mừng được</td></tr>
+        <tr><td>be dedicated to</td><td>tận tâm với</td></tr>
+        <tr><td>be committed to</td><td>cam kết với</td></tr>
+        <tr><td>be responsible for</td><td>chịu trách nhiệm về</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 5: MỆNH ĐỀ -->
+<div id="menh-de" class="tab-content">
+
+  <div class="section blue">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">🔗</span> Mệnh đề quan hệ (Relative Clauses)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <table>
+        <tr><th>Đại từ</th><th>Thay thế</th><th>Ví dụ</th></tr>
+        <tr><td><b>who</b></td><td>người (chủ ngữ)</td><td>The man <b>who</b> called you is my boss.</td></tr>
+        <tr><td><b>whom</b></td><td>người (tân ngữ)</td><td>The person <b>whom</b> we hired is great.</td></tr>
+        <tr><td><b>which</b></td><td>vật</td><td>The report <b>which</b> you sent was helpful.</td></tr>
+        <tr><td><b>that</b></td><td>người/vật</td><td>The package <b>that</b> arrived is broken.</td></tr>
+        <tr><td><b>whose</b></td><td>sở hữu</td><td>The employee <b>whose</b> work is excellent...</td></tr>
+        <tr><td><b>where</b></td><td>nơi chốn</td><td>The office <b>where</b> I work is downtown.</td></tr>
+      </table>
+      <div class="ex blue">
+        <div class="en">The manager <span class="highlight">who</span> led the project received a bonus.</div>
+        <div class="vi">→ Người quản lý đã dẫn dắt dự án nhận được thưởng.</div>
+      </div>
+      <div class="tip">Nếu mệnh đề quan hệ đứng giữa dấu phẩy → dùng <b>which</b> (không dùng that).</div>
+    </div>
+  </div>
+
+  <div class="section green">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">�</span> Câu điều kiện (Conditionals)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>Loại</th><th>Mệnh đề IF</th><th>Mệnh đề chính</th><th>Ý nghĩa</th></tr>
+        <tr><td><b>Loại 0</b></td><td>If + HT đơn</td><td>HT đơn</td><td>Sự thật hiển nhiên</td></tr>
+        <tr><td><b>Loại 1</b></td><td>If + HT đơn</td><td>will + V</td><td>Có thể xảy ra ở tương lai</td></tr>
+        <tr><td><b>Loại 2</b></td><td>If + QK đơn</td><td>would + V</td><td>Giả định ở hiện tại (không có thật)</td></tr>
+        <tr><td><b>Loại 3</b></td><td>If + had + V3</td><td>would have + V3</td><td>Giả định ở quá khứ (không có thật)</td></tr>
+        <tr style="background:#fff3e0"><td><b>Hỗn hợp 3→2</b></td><td>If + had + V3 <span style="font-size:.72rem">(QK)</span></td><td>would + V <span style="font-size:.72rem">(HT)</span></td><td>QK khác → HT khác</td></tr>
+        <tr style="background:#e8f5e9"><td><b>Hỗn hợp 2→3</b></td><td>If + QK đơn <span style="font-size:.72rem">(HT)</span></td><td>would have + V3 <span style="font-size:.72rem">(QK)</span></td><td>HT khác → QK đã khác</td></tr>
+      </table>
+      <div class="ex green">
+        <div class="en"><b>Loại 1:</b> If you <span class="highlight">submit</span> early, we <span class="highlight">will process</span> it today.</div>
+        <div class="vi">→ Nếu bạn nộp sớm, chúng tôi sẽ xử lý hôm nay.</div>
+      </div>
+      <div class="ex" style="border-color:#e65100;background:#fff3e0">
+        <div class="en"><b>Loại 2:</b> If I <span class="highlight">were</span> the manager, I <span class="highlight">would change</span> the policy.</div>
+        <div class="vi">→ Nếu tôi là quản lý (nhưng không phải), tôi sẽ thay đổi chính sách.</div>
+      </div>
+      <div class="ex" style="border-color:#c62828;background:#ffebee">
+        <div class="en"><b>Loại 3:</b> If she <span class="highlight">had applied</span> earlier, she <span class="highlight">would have gotten</span> the job.</div>
+        <div class="vi">→ Nếu cô ấy nộp sớm hơn (nhưng không nộp), cô ấy đã có việc rồi.</div>
+      </div>
+      <div class="ex" style="border-color:#e65100;background:#fff8e1;border-left-width:3px">
+        <div class="en"><b>Hỗn hợp 3→2:</b> If I <span class="highlight">had studied</span> medicine, I <span class="highlight">would be</span> a doctor <b>now</b>.</div>
+        <div class="vi">→ Nếu ngày xưa học y (không học), bây giờ tôi đã là bác sĩ. <span style="color:#e65100">(QK → tác động HT)</span></div>
+      </div>
+      <div class="ex" style="border-color:#2e7d32;background:#f1f8e9;border-left-width:3px">
+        <div class="en"><b>Hỗn hợp 2→3:</b> If I <span class="highlight">were</span> richer, I <span class="highlight">would have bought</span> that house last year.</div>
+        <div class="vi">→ Nếu tôi giàu hơn (hiện tại), thì năm ngoái đã mua nhà đó rồi. <span style="color:#2e7d32">(HT → tác động QK)</span></div>
+      </div>
+      <div class="tip">Hỗn hợp 3→2 → có <b>now/currently/today</b> ở mệnh đề chính. Hỗn hợp 2→3 → có mốc thời gian QK (last year/yesterday...) ở mệnh đề chính.</div>
+    </div>
+  </div>
+
+  <div class="section purple">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔗</span> Mệnh đề trạng ngữ (Adverb Clauses)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>Loại</th><th>Liên từ</th><th>Ví dụ</th></tr>
+        <tr><td>Thời gian</td><td>when, while, before, after, until, as soon as</td><td><b>After</b> the meeting ends, we will eat.</td></tr>
+        <tr><td>Nguyên nhân</td><td>because, since, as</td><td><b>Since</b> she was ill, she stayed home.</td></tr>
+        <tr><td>Nhượng bộ</td><td>although, even though, though</td><td><b>Although</b> it was expensive, we bought it.</td></tr>
+        <tr><td>Mục đích</td><td>so that, in order that</td><td>Work hard <b>so that</b> you can succeed.</td></tr>
+        <tr><td>Kết quả</td><td>so...that, such...that</td><td>It was <b>so</b> hot <b>that</b> we left early.</td></tr>
+      </table>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">❌</div><b>Despite</b> she was tired, she worked.</div>
+        <div class="side right"><div class="label-ok">✅</div><b>Although</b> she was tired, she worked.</div>
+      </div>
+      <div class="tip"><b>despite/in spite of</b> + N/V-ing. <b>although/even though</b> + clause (S + V).</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 6: TỪ VỰNG -->
+<div id="tu-vung" class="tab-content">
+
+  <div class="section blue">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">💼</span> Chủ đề: Văn phòng & Công việc
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <div class="vocab-item">
+        <div class="word">agenda</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">chương trình nghị sự — Please review the <b>agenda</b> before the meeting.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">deadline</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">thời hạn — The <b>deadline</b> for applications is Friday.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">headquarters</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">trụ sở chính — The company's <b>headquarters</b> is in Tokyo.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">reimburse</div>
+        <div class="detail"><div class="pos">V</div><div class="mean">hoàn tiền — We will <b>reimburse</b> your travel expenses.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">mandatory</div>
+        <div class="detail"><div class="pos">Adj</div><div class="mean">bắt buộc — Training is <b>mandatory</b> for all new staff.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">invoice</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">hóa đơn — Please send the <b>invoice</b> to accounting.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">negotiate</div>
+        <div class="detail"><div class="pos">V</div><div class="mean">đàm phán — We need to <b>negotiate</b> the contract terms.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">approve</div>
+        <div class="detail"><div class="pos">V</div><div class="mean">phê duyệt — The manager <b>approved</b> the budget.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section green">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">✈️</span> Chủ đề: Du lịch & Vận chuyển
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="vocab-item">
+        <div class="word">itinerary</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">lịch trình — Here is your travel <b>itinerary</b>.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">departure</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">khởi hành — The <b>departure</b> time is 8 a.m.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">reservation</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">đặt chỗ — I made a hotel <b>reservation</b> online.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">delayed</div>
+        <div class="detail"><div class="pos">Adj</div><div class="mean">bị hoãn — The flight was <b>delayed</b> by two hours.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">board</div>
+        <div class="detail"><div class="pos">V</div><div class="mean">lên (máy bay/tàu) — Passengers may <b>board</b> at gate 12.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">customs</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">hải quan — Please declare items at <b>customs</b>.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🛒</span> Chủ đề: Mua sắm & Dịch vụ
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="vocab-item">
+        <div class="word">warranty</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">bảo hành — The TV comes with a 2-year <b>warranty</b>.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">refund</div>
+        <div class="detail"><div class="pos">N/V</div><div class="mean">hoàn tiền — I'd like a <b>refund</b> for this item.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">discount</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">giảm giá — Members get a 10% <b>discount</b>.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">receipt</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">biên lai — Keep your <b>receipt</b> for returns.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">complaint</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">khiếu nại — We received a <b>complaint</b> from the customer.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section teal">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">💰</span> Chủ đề: Tài chính & Nhân sự
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="vocab-item">
+        <div class="word">budget</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">ngân sách — We need to cut the <b>budget</b> this quarter.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">revenue</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">doanh thu — Annual <b>revenue</b> increased by 15%.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">expense</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">chi phí — Submit all travel <b>expenses</b> by Friday.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">quarterly</div>
+        <div class="detail"><div class="pos">Adj/Adv</div><div class="mean">hàng quý — The <b>quarterly</b> report will be released next week.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">fiscal year</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">năm tài chính — Our <b>fiscal year</b> ends in December.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">recruit</div>
+        <div class="detail"><div class="pos">V</div><div class="mean">tuyển dụng — We plan to <b>recruit</b> 20 new engineers.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">benefits</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">phúc lợi — The company offers excellent employee <b>benefits</b>.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">promotion</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">thăng chức / khuyến mãi — She received a <b>promotion</b> after the project.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">venue</div>
+        <div class="detail"><div class="pos">N</div><div class="mean">địa điểm sự kiện — The <b>venue</b> for the conference is downtown.</div></div>
+      </div>
+      <div class="vocab-item">
+        <div class="word">resign</div>
+        <div class="detail"><div class="pos">V</div><div class="mean">từ chức — He decided to <b>resign</b> from his position.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section purple">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">📣</span> Cụm từ hay gặp trong email TOEIC
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>Cụm từ</th><th>Nghĩa</th></tr>
+        <tr><td>I am writing to inquire about...</td><td>Tôi viết thư để hỏi về...</td></tr>
+        <tr><td>Please do not hesitate to contact us.</td><td>Đừng ngần ngại liên hệ với chúng tôi.</td></tr>
+        <tr><td>I am pleased to inform you that...</td><td>Tôi vui mừng thông báo rằng...</td></tr>
+        <tr><td>We regret to inform you that...</td><td>Chúng tôi tiếc phải thông báo rằng...</td></tr>
+        <tr><td>Enclosed please find...</td><td>Vui lòng xem tệp đính kèm...</td></tr>
+        <tr><td>We look forward to hearing from you.</td><td>Chúng tôi mong nhận được phản hồi của bạn.</td></tr>
+        <tr><td>As per your request...</td><td>Theo yêu cầu của bạn...</td></tr>
+        <tr><td>Please confirm your attendance.</td><td>Vui lòng xác nhận sự tham dự của bạn.</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 7: TỔNG HỢP -->
+<div id="tong-hop" class="tab-content">
+
+  <div class="section blue">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">⏱</span> Các thì hay gặp — Công thức & Dấu hiệu nhận biết
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <table>
+        <tr><th>Thì</th><th>Công thức</th><th>Dấu hiệu</th></tr>
+        <tr><td><b>Hiện tại đơn</b></td><td style="font-family:monospace;color:#1565c0">S + V(s/es)</td><td>always, usually, often, every day</td></tr>
+        <tr><td><b>Hiện tại TT</b></td><td style="font-family:monospace;color:#1565c0">S + is/am/are + V-ing</td><td>now, currently, at the moment, still</td></tr>
+        <tr><td><b>Hiện tại HT</b></td><td style="font-family:monospace;color:#1565c0">S + have/has + V3</td><td>already, just, yet, since, for, recently, ever, never</td></tr>
+        <tr><td><b>Quá khứ đơn</b></td><td style="font-family:monospace;color:#1565c0">S + V2 (ed / bất quy tắc)</td><td>yesterday, last week/year, ago, in 2020</td></tr>
+        <tr><td><b>Quá khứ TT</b></td><td style="font-family:monospace;color:#1565c0">S + was/were + V-ing</td><td>at this time yesterday, while, when + QK đơn</td></tr>
+        <tr><td><b>Quá khứ HT</b></td><td style="font-family:monospace;color:#1565c0">S + had + V3</td><td>before, by the time, after, when (xong trước)</td></tr>
+        <tr><td><b>Tương lai (will)</b></td><td style="font-family:monospace;color:#1565c0">S + will + V</td><td>tomorrow, next week/month, soon, in the future</td></tr>
+        <tr><td><b>Tương lai gần</b></td><td style="font-family:monospace;color:#1565c0">S + is/am/are going to + V</td><td>kế hoạch đã định, dự định từ trước</td></tr>
+        <tr><td><b>Tương lai HT</b></td><td style="font-family:monospace;color:#1565c0">S + will have + V3</td><td>by + mốc tương lai (by next Friday, by the end of...)</td></tr>
+      </table>
+      <div class="tip">Mệnh đề thời gian (when/before/after/until + <b>HT đơn</b>) → mệnh đề chính dùng <b>will</b>. VD: I'll call you when she <b>arrives</b> (KHÔNG dùng will arrive).</div>
+    </div>
+  </div>
+
+  <div class="section green">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">✅</span> Động từ + TO V (Infinitive)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;margin-bottom:8px">Các động từ này <b>luôn đi với TO + V nguyên mẫu</b>:</p>
+      <div class="note-block">
+        <span class="chip">decide to</span><span class="chip">agree to</span><span class="chip">refuse to</span>
+        <span class="chip">fail to</span><span class="chip">manage to</span><span class="chip">plan to</span>
+        <span class="chip">want to</span><span class="chip">need to</span><span class="chip">expect to</span>
+        <span class="chip">promise to</span><span class="chip">offer to</span><span class="chip">hope to</span>
+        <span class="chip">tend to</span><span class="chip">seem to</span><span class="chip">choose to</span>
+        <span class="chip">attempt to</span><span class="chip">pretend to</span><span class="chip">wish to</span>
+      </div>
+      <div class="ex" style="border-color:#2e7d32;background:#e8f5e9">
+        <div class="en">The board <span class="highlight">agreed to</span> approve the new budget.</div>
+        <div class="vi">→ Ban giám đốc đã đồng ý phê duyệt ngân sách mới.</div>
+      </div>
+      <div class="ex" style="border-color:#2e7d32;background:#e8f5e9">
+        <div class="en">She <span class="highlight">managed to</span> finish the report before the deadline.</div>
+        <div class="vi">→ Cô ấy đã xoay xở hoàn thành báo cáo trước thời hạn.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔄</span> Động từ + V-ING (Gerund)
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;margin-bottom:8px">Các động từ này <b>luôn đi với V-ing</b> (KHÔNG dùng TO V):</p>
+      <div class="note-block" style="background:var(--orange-light)">
+        <span class="chip" style="background:#e65100;color:#fff">enjoy doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">avoid doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">suggest doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">consider doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">finish doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">keep doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">mind doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">practice doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">recommend doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">postpone doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">delay doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">involve doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">admit doing</span>
+        <span class="chip" style="background:#e65100;color:#fff">deny doing</span>
+      </div>
+      <div class="ex" style="border-color:#e65100;background:#fff3e0">
+        <div class="en">I <span class="highlight">recommend reading</span> the manual carefully before use.</div>
+        <div class="vi">→ Tôi khuyến nghị đọc hướng dẫn cẩn thận trước khi dùng.</div>
+      </div>
+      <div class="ex" style="border-color:#e65100;background:#fff3e0">
+        <div class="en">They <span class="highlight">considered moving</span> the headquarters to another city.</div>
+        <div class="vi">→ Họ đã cân nhắc chuyển trụ sở sang thành phố khác.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section red">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">⚠️</span> Động từ đặc biệt — nghĩa KHÁC nhau: TO V vs V-ING
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>V + TO V</th><th>Nghĩa</th><th>V + V-ING</th><th>Nghĩa</th></tr>
+        <tr><td><b>stop to do</b></td><td>dừng lại <i>để</i> làm gì</td><td><b>stop doing</b></td><td>ngừng/thôi làm gì</td></tr>
+        <tr><td><b>remember to do</b></td><td>nhớ <i>phải</i> làm (chưa làm)</td><td><b>remember doing</b></td><td>nhớ đã từng làm</td></tr>
+        <tr><td><b>forget to do</b></td><td>quên <i>phải</i> làm</td><td><b>forget doing</b></td><td>quên đã từng làm</td></tr>
+        <tr><td><b>try to do</b></td><td>cố gắng làm</td><td><b>try doing</b></td><td>thử làm (xem sao)</td></tr>
+        <tr><td><b>regret to do</b></td><td>tiếc phải thông báo</td><td><b>regret doing</b></td><td>hối tiếc đã làm</td></tr>
+      </table>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">stop + TO V</div>He stopped <b>to check</b> his phone.<br><span style="font-size:.75rem;color:#555">→ Anh ấy <i>dừng lại</i> để kiểm tra điện thoại.</span></div>
+        <div class="side right"><div class="label-ok">stop + V-ING</div>He stopped <b>checking</b> his phone.<br><span style="font-size:.75rem;color:#555">→ Anh ấy <i>ngừng</i> kiểm tra điện thoại.</span></div>
+      </div>
+      <div class="compare-box">
+        <div class="side wrong"><div class="label-wr">remember + TO V</div>Remember <b>to submit</b> the form.<br><span style="font-size:.75rem;color:#555">→ Nhớ phải nộp đơn (chưa nộp).</span></div>
+        <div class="side right"><div class="label-ok">remember + V-ING</div>I remember <b>submitting</b> the form.<br><span style="font-size:.75rem;color:#555">→ Tôi nhớ là đã nộp đơn rồi.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section purple">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔗</span> Tính từ / Động từ + Giới từ cố định
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>+ OF</th><th>+ FOR</th></tr>
+        <tr><td>capable <b>of</b> · aware <b>of</b> · fond <b>of</b><br>proud <b>of</b> · afraid <b>of</b> · consist <b>of</b></td>
+            <td>responsible <b>for</b> · apply <b>for</b><br>account <b>for</b> · apologize <b>for</b> · known <b>for</b></td></tr>
+        <tr><th>+ WITH</th><th>+ TO</th></tr>
+        <tr><td>satisfied <b>with</b> · familiar <b>with</b><br>deal <b>with</b> · comply <b>with</b> · provide sb <b>with</b></td>
+            <td>committed <b>to</b> · dedicated <b>to</b><br>contribute <b>to</b> · lead <b>to</b> · refer <b>to</b></td></tr>
+        <tr><th>+ IN</th><th>+ ON</th></tr>
+        <tr><td>interested <b>in</b> · specialize <b>in</b><br>result <b>in</b> · succeed <b>in</b> · involve <b>in</b></td>
+            <td>depend <b>on</b> · rely <b>on</b> · focus <b>on</b><br>work <b>on</b> · insist <b>on</b> (+ V-ing)</td></tr>
+      </table>
+      <div class="tip"><b>look forward to</b> + V-<b>ing</b> (KHÔNG phải TO + V nguyên mẫu!) — I look forward to <b>hearing</b> from you.</div>
+    </div>
+  </div>
+
+  <div class="section teal">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">📌</span> Cụm nối câu cố định hay gặp trong TOEIC
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>Cụm từ</th><th>Nghĩa & Lưu ý</th></tr>
+        <tr><td><b>as soon as</b> + S + HT đơn</td><td>ngay khi — As soon as she <b>arrives</b>, I'll call.</td></tr>
+        <tr><td><b>in order to</b> + V</td><td>để (mục đích) — in order to <b>reduce</b> costs</td></tr>
+        <tr><td><b>due to / owing to</b> + N</td><td>do, vì — due to <b>bad weather</b> (+ danh từ/cụm danh từ)</td></tr>
+        <tr><td><b>provided (that)</b></td><td>với điều kiện là = if — provided that you <b>qualify</b></td></tr>
+        <tr><td><b>in case</b> + S + V</td><td>phòng trường hợp — in case it <b>rains</b></td></tr>
+        <tr><td><b>not only... but also...</b></td><td>không chỉ... mà còn... (song song 2 yếu tố)</td></tr>
+        <tr><td><b>either... or...</b></td><td>hoặc... hoặc... (chọn 1 trong 2)</td></tr>
+        <tr><td><b>neither... nor...</b></td><td>không... cũng không... (đều phủ định)</td></tr>
+        <tr><td><b>both... and...</b></td><td>cả... và... (đều khẳng định)</td></tr>
+        <tr><td><b>as well as</b></td><td>cũng như, và cả — She <b>as well as</b> her team...</td></tr>
+        <tr><td><b>no sooner... than...</b></td><td>vừa... thì... — No sooner had he left <b>than</b> she called.</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 8: KỸ NĂNG NGHE -->
+<div id="nghe" class="tab-content">
+
+  <div class="section blue">
+    <div class="section-header open" onclick="toggleSection(this)">
+      <span class="icon">🎵</span> Ngữ điệu (Intonation) — Đoán câu khẳng định hay phủ định
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body open">
+      <div class="intonation">
+        <div class="box rise">
+          <span class="arrow-icon">↗</span>
+          <span class="label">GIỌNG LÊN</span>
+          <ul style="text-align:left;font-size:.78rem;padding-left:14px;margin-top:5px">
+            <li>Câu hỏi Yes/No</li>
+            <li>Liệt kê (chưa xong)</li>
+            <li>Nghi ngờ / chưa chắc</li>
+            <li>Đề nghị lịch sự</li>
+          </ul>
+        </div>
+        <div class="box fall">
+          <span class="arrow-icon">↘</span>
+          <span class="label">GIỌNG XUỐNG</span>
+          <ul style="text-align:left;font-size:.78rem;padding-left:14px;margin-top:5px">
+            <li>Câu khẳng định / phủ định</li>
+            <li>Câu hỏi WH</li>
+            <li>Mệnh lệnh</li>
+            <li>Mục cuối khi liệt kê</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip">Giọng <b>xuống mạnh ở cuối</b> → câu dứt khoát (khẳng định hoặc phủ định). Giọng <b>lên ở cuối</b> → câu hỏi Yes/No hoặc chưa chắc.</div>
+    </div>
+  </div>
+
+  <div class="section red">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🚫</span> Nhận biết câu PHỦ ĐỊNH — Đừng bỏ sót!
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <h3>Từ phủ định trực tiếp</h3>
+      <div class="neg-list">
+        <span class="neg-chip">not</span><span class="neg-chip">never</span><span class="neg-chip">no</span>
+        <span class="neg-chip">none</span><span class="neg-chip">neither</span><span class="neg-chip">nor</span>
+        <span class="neg-chip">nobody</span><span class="neg-chip">nothing</span><span class="neg-chip">nowhere</span>
+      </div>
+      <h3>Dạng rút gọn — hay bị nghe sót nhất!</h3>
+      <div class="neg-list">
+        <span class="neg-chip">don't</span><span class="neg-chip">doesn't</span><span class="neg-chip">didn't</span>
+        <span class="neg-chip">can't</span><span class="neg-chip">won't</span><span class="neg-chip">isn't</span>
+        <span class="neg-chip">aren't</span><span class="neg-chip">wasn't</span><span class="neg-chip">weren't</span>
+        <span class="neg-chip">haven't</span><span class="neg-chip">hasn't</span><span class="neg-chip">shouldn't</span>
+      </div>
+      <h3>Phủ định ngầm (gần như = không)</h3>
+      <div class="neg-list">
+        <span class="neg-chip" style="background:#fff3e0;color:#e65100;border-color:#ffcc80">hardly</span>
+        <span class="neg-chip" style="background:#fff3e0;color:#e65100;border-color:#ffcc80">barely</span>
+        <span class="neg-chip" style="background:#fff3e0;color:#e65100;border-color:#ffcc80">scarcely</span>
+        <span class="neg-chip" style="background:#fff3e0;color:#e65100;border-color:#ffcc80">rarely</span>
+        <span class="neg-chip" style="background:#fff3e0;color:#e65100;border-color:#ffcc80">seldom</span>
+      </div>
+      <div class="trap-box">⚠️ <b>Bẫy "can" vs "can't":</b> Tiếng Mỹ nói "can" /kən/ (ngắn, không nhấn) và "can't" /kænt/ (âm /æ/ rõ + âm /t/ cuối). Nghe kỹ phần sau để xác nhận nghĩa.</div>
+      <div class="ex" style="border-color:#c62828;background:#ffebee">
+        <div class="en">I <span class="highlight">can't</span> attend the meeting tomorrow.</div>
+        <div class="vi">→ "can't" — nghe rõ âm /æ/ và /t/ cuối. Ý nghĩa thay đổi hoàn toàn!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section green">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">❓</span> WH Questions — Nghe từ ĐẦU để biết cần tìm gì
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <p style="font-size:.82rem;margin-bottom:10px">Từ WH <b>đầu câu</b> xác định <b>loại thông tin</b> cần tìm trong đáp án:</p>
+      <div class="wh-grid">
+        <div class="wh-card" style="border-color:#1565c0;background:#e3f0ff">
+          <div class="wh-word" style="color:#1565c0">Who?</div>
+          <div class="wh-ans">👤 Người — tên, chức vụ, quan hệ</div>
+        </div>
+        <div class="wh-card" style="border-color:#2e7d32;background:#e8f5e9">
+          <div class="wh-word" style="color:#2e7d32">What?</div>
+          <div class="wh-ans">📦 Vật / Hành động / Sự việc</div>
+        </div>
+        <div class="wh-card" style="border-color:#e65100;background:#fff3e0">
+          <div class="wh-word" style="color:#e65100">Where?</div>
+          <div class="wh-ans">📍 Nơi chốn, địa điểm</div>
+        </div>
+        <div class="wh-card" style="border-color:#6a1b9a;background:#f3e5f5">
+          <div class="wh-word" style="color:#6a1b9a">When?</div>
+          <div class="wh-ans">📅 Thời gian, giờ, ngày</div>
+        </div>
+        <div class="wh-card" style="border-color:#c62828;background:#ffebee">
+          <div class="wh-word" style="color:#c62828">Why?</div>
+          <div class="wh-ans">💡 Lý do, nguyên nhân</div>
+        </div>
+        <div class="wh-card" style="border-color:#00695c;background:#e0f2f1">
+          <div class="wh-word" style="color:#00695c">How?</div>
+          <div class="wh-ans">⚙️ Cách thức, phương pháp</div>
+        </div>
+        <div class="wh-card" style="border-color:#37474f;background:#eceff1">
+          <div class="wh-word" style="color:#37474f">How long?</div>
+          <div class="wh-ans">⏳ Khoảng thời gian</div>
+        </div>
+        <div class="wh-card" style="border-color:#37474f;background:#eceff1">
+          <div class="wh-word" style="color:#37474f">How many/much?</div>
+          <div class="wh-ans">🔢 Số lượng / Giá tiền</div>
+        </div>
+      </div>
+      <div class="tip">Nghe xong từ WH → <b>tập trung phần còn lại</b> của câu để hiểu ngữ cảnh, rồi tìm đáp án đúng loại thông tin.</div>
+      <h3>Ví dụ thực tế (Part 2)</h3>
+      <div class="ex" style="border-color:#e65100;background:#fff3e0">
+        <div class="en"><b>Where</b> is the conference room?</div>
+        <div class="vi">→ Nghe "Where" → tìm <b>địa điểm</b> → It's on the 3rd floor.</div>
+      </div>
+      <div class="ex" style="border-color:#6a1b9a;background:#f3e5f5">
+        <div class="en"><b>When</b> will the shipment arrive?</div>
+        <div class="vi">→ Nghe "When" → tìm <b>thời gian</b> → By Thursday morning.</div>
+      </div>
+      <div class="ex" style="border-color:#1565c0;background:#e3f0ff">
+        <div class="en"><b>Who</b> is responsible for the project?</div>
+        <div class="vi">→ Nghe "Who" → tìm <b>người</b> → The project manager, Ms. Kim.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section orange">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">💡</span> Mẹo làm bài theo từng Part Nghe
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <div class="part-card" style="border-color:#1565c0;background:#e3f0ff">
+        <b style="color:#1565c0">📷 Part 1 — Mô tả ảnh (6 câu)</b>
+        <ul>
+          <li>Nghe <b>chủ ngữ</b> trước: người hay vật?</li>
+          <li>Nghe <b>động từ</b>: đang làm gì? (is/are + V-ing)</li>
+          <li>Loại trừ đáp án có chi tiết <b>không có trong ảnh</b></li>
+          <li>Cẩn thận: "There are" vs "There is" (số lượng)</li>
+        </ul>
+      </div>
+      <div class="part-card" style="border-color:#2e7d32;background:#e8f5e9">
+        <b style="color:#2e7d32">🎤 Part 2 — Hỏi & Đáp (25 câu)</b>
+        <ul>
+          <li>Nghe <b>từ đầu tiên</b>: Yes/No question hay WH question?</li>
+          <li>Yes/No question → đáp án có thể <b>không có Yes/No thực sự</b></li>
+          <li>Đáp án gián tiếp (indirect answer) rất phổ biến trong TOEIC</li>
+          <li>Cẩn thận từ đồng âm: meet → meat, right → write, hear → here</li>
+        </ul>
+      </div>
+      <div class="part-card" style="border-color:#e65100;background:#fff3e0">
+        <b style="color:#e65100">💬 Part 3 — Hội thoại (39 câu)</b>
+        <ul>
+          <li>Đọc câu hỏi <b>TRƯỚC</b> khi nghe (tận dụng thời gian hướng dẫn)</li>
+          <li>Câu hỏi theo <b>thứ tự xuất hiện</b> trong hội thoại</li>
+          <li>Nghe kỹ câu đầu (chủ đề) và câu cuối (quyết định / hành động tiếp theo)</li>
+          <li>Từ khóa cần chú ý: <b>problem, suggest, purpose, plan, next</b></li>
+        </ul>
+      </div>
+      <div class="part-card" style="border-color:#6a1b9a;background:#f3e5f5">
+        <b style="color:#6a1b9a">📢 Part 4 — Bài nói (30 câu)</b>
+        <ul>
+          <li>Nghe câu đầu → xác định <b>loại bài</b> (thông báo, quảng cáo, tin tức...)</li>
+          <li>Câu hỏi "What is the purpose of...?" → nghe phần <b>đầu</b></li>
+          <li>Câu hỏi "What will happen next?" → nghe phần <b>cuối</b></li>
+          <li>Chú ý các con số, tên riêng, ngày tháng</li>
+        </ul>
+      </div>
+      <div class="tip">Part 3 & 4: Câu hỏi "What will the speaker do NEXT?" → thông tin xuất hiện ở <b>cuối đoạn</b>. Đừng mất tập trung đến phút cuối!</div>
+    </div>
+  </div>
+
+  <div class="section purple">
+    <div class="section-header" onclick="toggleSection(this)">
+      <span class="icon">🔊</span> Âm dễ nghe nhầm trong TOEIC
+      <span class="arrow">▼</span>
+    </div>
+    <div class="section-body">
+      <table>
+        <tr><th>Cặp âm dễ nhầm</th><th>Cách phân biệt</th></tr>
+        <tr><td><b>can</b> /kən/ vs <b>can't</b> /kænt/</td><td>can't: âm /æ/ rõ hơn + có /t/ cuối</td></tr>
+        <tr><td><b>leave</b> /liːv/ vs <b>live</b> /lɪv/</td><td>leave: nguyên âm dài · live: ngắn</td></tr>
+        <tr><td><b>ship</b> /ɪ/ vs <b>sheep</b> /iː/</td><td>sheep: kéo dài hơn</td></tr>
+        <tr><td><b>he</b> vs <b>she</b></td><td>Nghe âm đầu /h/ hay /ʃ/</td></tr>
+        <tr><td><b>-ed endings</b></td><td>/t/ worked · /d/ called · /ɪd/ wanted</td></tr>
+        <tr><td><b>their / there / they're</b></td><td>Đều đọc /ðɛr/ — dựa vào ngữ cảnh</td></tr>
+      </table>
+      <div class="trap-box">⚠️ <b>Bẫy "echo word":</b> Đáp án sai thường lặp lại từ nghe thấy trong đoạn hội thoại nhưng <b>nghĩa sai hoàn toàn</b>. Đừng chọn chỉ vì nghe thấy từ quen!</div>
+    </div>
+  </div>
+
+</div>
+
+<button id="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Về đầu trang">↑</button>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  event.target.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
+}
+
+function toggleSection(header) {
+  const isOpen = header.classList.contains('open');
+  // Accordion: thu gọn tất cả các mục khác trong cùng tab
+  const tab = header.closest('.tab-content');
+  tab.querySelectorAll('.section-header').forEach(h => {
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+  // Nếu mục vừa click đang đóng thì mở nó ra
+  if (!isOpen) {
+    header.classList.add('open');
+    header.nextElementSibling.classList.add('open');
+    // Cuộn mượt đến mục vừa mở, trừ chiều cao thanh cố định
+    setTimeout(() => {
+      const stickyH = document.getElementById('sticky-top').offsetHeight;
+      const top = header.getBoundingClientRect().top + window.scrollY - stickyH - 6;
+      window.scrollTo({top, behavior: 'smooth'});
+    }, 30);
+  }
+}
+
+// Hiển thị nút ↑ khi cuộn xuống
+const fab = document.getElementById('fab');
+window.addEventListener('scroll', () => {
+  fab.style.display = window.scrollY > 200 ? 'flex' : 'none';
+}, {passive: true});
+</script>
+</body>
+</html>
